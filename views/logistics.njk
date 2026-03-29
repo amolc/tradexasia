@@ -1,0 +1,125 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="shell">
+  
+  <div style="text-align: left; margin-bottom: 6rem;">
+    <span class="eyebrow">Global Logistics Services</span>
+    <h1 style="font-weight: 300;">End-to-End Shipping Solutions.</h1>
+    <p class="lead" style="margin-left: 0;">
+      TradeX Asia provides seamless logistics from India and China to any global destination.
+    </p>
+  </div>
+
+  <div class="grid-split" style="margin-bottom: 8rem;">
+    <div class="services-detail">
+      <h2 style="margin-bottom: 4rem; font-size: 3.5rem;">Our Expertise</h2>
+      
+      <div style="display: grid; gap: 3rem;">
+        <article class="panel panel-accent">
+          <h3 style="color: var(--primary); margin-bottom: 2rem; font-size: 2.2rem;">🚢 Sea Transport (FCL & LCL)</h3>
+          <p style="color: var(--muted); line-height: 1.8; font-size: 1.25rem; font-weight: 500;">
+            The most cost-effective way to move goods from major Asian ports. 
+            We offer Full Container Load (FCL) and Less than Container Load (LCL) solutions 
+            with weekly departures from Shanghai, Ningbo, Mundra, and Chennai.
+          </p>
+          <div class="meta" style="margin-top: 2.5rem;">
+            <span>Door-to-Port</span>
+            <span>Port-to-Port</span>
+            <span>Customs Clearance</span>
+          </div>
+        </article>
+
+        <article class="panel panel-accent">
+          <h3 style="color: var(--primary); margin-bottom: 2rem; font-size: 2.2rem;">✈️ Air Freight Express</h3>
+          <p style="color: var(--muted); line-height: 1.8; font-size: 1.25rem; font-weight: 500;">
+            For time-sensitive products that need to reach their destination fast. 
+            We provide express air cargo services with daily flights and 
+            real-time tracking for your peace of mind.
+          </p>
+          <div class="meta" style="margin-top: 2.5rem;">
+            <span>3-5 Day Delivery</span>
+            <span>Temperature Control</span>
+            <span>Global Reach</span>
+          </div>
+        </article>
+
+        <article class="panel panel-accent">
+          <h3 style="color: var(--primary); margin-bottom: 2rem; font-size: 2.2rem;">📦 Freight Forwarding & Warehousing</h3>
+          <p style="color: var(--muted); line-height: 1.8; font-size: 1.25rem; font-weight: 500;">
+            Comprehensive trade support including documentation, local storage, 
+            and last-mile delivery. We handle the complexities so you can focus on your business.
+          </p>
+          <div class="meta" style="margin-top: 2.5rem;">
+            <span>Documentation Hub</span>
+            <span>Local Warehousing</span>
+            <span>Supply Chain Mgmt</span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="quote-sidebar" style="position: sticky; top: 120px; height: fit-content;">
+      <div class="panel panel-accent" style="background: #fff; border-color: var(--primary);">
+        <h2 style="margin: 0; font-size: 2.2rem;">Request a Quote</h2>
+        <p style="margin: 1rem 0 2.5rem; color: var(--muted); font-size: 1.1rem; font-weight: 500;">Get a competitive rate within 24 hours.</p>
+        
+        <form action="/quote" method="POST" class="enquiry-form">
+          <div class="form-group">
+            <label for="origin">Pick-up Origin</label>
+            <select id="origin" name="origin">
+              <option value="china_shanghai">China - Shanghai</option>
+              <option value="china_shenzhen">China - Shenzhen</option>
+              <option value="india_mundra">India - Mundra</option>
+              <option value="india_chennai">India - Chennai</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="destination">Destination</label>
+            <input type="text" id="destination" name="destination" placeholder="City, Country" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="mode">Transport Mode</label>
+            <select id="mode" name="mode">
+              <option value="sea">Sea Freight</option>
+              <option value="air">Air Freight</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="weight">Estimated Weight (kg)</label>
+            <input type="number" id="weight" name="weight" placeholder="e.g. 500" required>
+          </div>
+          
+          <button type="submit" class="nav-cta" style="width: 100%; margin-top: 1rem; font-size: 1.2rem;">Send Quote Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <section style="margin-bottom: 8rem; text-align: left;">
+    <h2 style="font-size: 3.5rem; margin-bottom: 4rem;">How it Works</h2>
+    <div class="product-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem;">
+      <div class="panel" style="padding: 3rem 2rem;">
+        <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">1. Inquiry</h3>
+        <p style="color: var(--muted); font-size: 1.1rem; font-weight: 700;">Submit your quote request or marketplace enquiry.</p>
+      </div>
+      <div class="panel" style="padding: 3rem 2rem;">
+        <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">2. Strategy</h3>
+        <p style="color: var(--muted); font-size: 1.1rem; font-weight: 700;">We optimize the best route and mode for your cargo.</p>
+      </div>
+      <div class="panel" style="padding: 3rem 2rem;">
+        <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">3. Transit</h3>
+        <p style="color: var(--muted); font-size: 1.1rem; font-weight: 700;">Your goods move across our global network with tracking.</p>
+      </div>
+      <div class="panel" style="padding: 3rem 2rem;">
+        <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">4. Delivery</h3>
+        <p style="color: var(--muted); font-size: 1.1rem; font-weight: 700;">Safe arrival at your destination with all docs cleared.</p>
+      </div>
+    </div>
+  </section>
+
+</section>
+{% endblock %}

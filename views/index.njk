@@ -1,0 +1,94 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="shell">
+  
+  <div style="margin-bottom: 4rem; text-align: left;">
+    <h1 style="margin-bottom: 0.5rem; font-size: 2.8rem; font-weight: 300; letter-spacing: -0.01em;">Tradxasia Marketplace</h1>
+    <span class="eyebrow" style="margin-bottom: 1.5rem; display: block;">Global Trade Gateway</span>
+    <p class="lead" style="margin-top: 1rem; margin-left: 0;">
+      Direct sourcing from India and China with integrated logistics.
+    </p>
+  </div>
+
+  <div class="grid-split" style="margin-bottom: 8rem;">
+    
+    <!-- LEFT: 9-Item Product Grid -->
+    <div class="left-hero">
+      <div class="product-grid">
+        {% for product in products %}
+          <article class="panel product-card" style="padding: 1.2rem; display: flex; flex-direction: column; gap: 1rem; border-radius: 4px;">
+            <div style="height: 100px; background: #f9f9f9; border-radius: 4px; display: flex; align-items: center; justify-content: center; border: 1px dashed #ddd;">
+               <span style="font-size: 0.7rem; color: var(--muted); font-weight: 900; text-transform: uppercase; text-align: center; padding: 0 0.5rem;">{{ product.name }}</span>
+            </div>
+            <div>
+              <h3 style="margin: 0; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="{{ product.name }}">{{ product.name }}</h3>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.4rem;">
+                <span style="font-size: 0.75rem; color: var(--muted); font-weight: 700;">{{ product.origin }}</span>
+                <span style="font-size: 0.65rem; font-weight: 900; color: var(--primary); background: #fff0f1; padding: 0.1rem 0.4rem; border-radius: 2px;">{{ product.demand }}</span>
+              </div>
+            </div>
+            <a href="/contact?product={{ product.id }}" class="nav-cta" style="width: 100%; text-align: center; font-size: 0.8rem; padding: 0.5rem;">Inquire</a>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+    
+    <!-- RIGHT: Enquiry Form -->
+    <div class="right-hero">
+      <div class="panel panel-accent" style="padding: 2.5rem;">
+        <h2 style="font-size: 1.8rem; margin-bottom: 1rem;">Direct Enquiries</h2>
+        <p style="color: var(--muted); margin-bottom: 2.5rem; font-size: 1.1rem; font-weight: 500;">Interested in a specific product category? Let us know.</p>
+        <form action="/quote" method="POST" class="enquiry-form">
+          <div class="form-group">
+            <label for="product">Product Type</label>
+            <input type="text" id="product" name="product" placeholder="e.g. Industrial Machinery" required>
+          </div>
+          <div class="form-group">
+            <label for="origin">Source Country</label>
+            <select id="origin" name="origin">
+              <option value="china">China</option>
+              <option value="india">India</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="destination">Destination</label>
+            <input type="text" id="destination" name="destination" placeholder="City, Country" required>
+          </div>
+          <button type="submit" class="nav-cta" style="margin-top: 1rem; width: 100%;">Submit Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGISTICS PREVIEW SECTION -->
+  <section id="logistics-preview" class="panel panel-accent" style="padding: 5rem; background: #fff;">
+    <div class="grid-split">
+      <div style="display: flex; flex-direction: column; justify-content: center;">
+        <span class="eyebrow">Global Logistics</span>
+        <h2 style="font-size: 3.5rem; margin-bottom: 2rem;">Move Goods Worldwide.</h2>
+        <p class="lead" style="font-size: 1.5rem;">
+          From FCL/LCL sea freight to urgent air cargo, our network handles the entire journey.
+        </p>
+        <ul class="feature-list" style="margin-bottom: 3rem;">
+          <li><strong>Air Cargo:</strong> Express delivery for time-sensitive trade.</li>
+          <li><strong>Sea Transport:</strong> Cost-effective bulk shipping.</li>
+          <li><strong>Freight Forwarding:</strong> Full customs and documentation support.</li>
+        </ul>
+        <a href="/logistics" class="nav-cta" style="align-self: flex-start; font-size: 1.2rem;">View All Services</a>
+      </div>
+      <div class="product-grid" style="grid-template-columns: 1fr; gap: 2rem;">
+         <div class="panel" style="padding: 2.5rem; border-color: var(--primary); background: #fdf8f8;">
+            <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">India 🇮🇳</h3>
+            <p style="color: var(--muted); font-size: 1.1rem; font-weight: 500;">Direct shipping from Mundra, Nhava Sheva, and Chennai ports.</p>
+         </div>
+         <div class="panel" style="padding: 2.5rem; border-color: var(--primary); background: #fdf8f8;">
+            <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">China 🇨🇳</h3>
+            <p style="color: var(--muted); font-size: 1.1rem; font-weight: 500;">Global exports from Shanghai, Shenzhen, and Ningbo.</p>
+         </div>
+      </div>
+    </div>
+  </section>
+
+</section>
+{% endblock %}
